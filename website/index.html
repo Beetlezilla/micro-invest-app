@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Micro Invest — Turn everyday spending into loyalty investing</title>
+<meta name="description" content="Micro Invest automatically invests a small, user-controlled percentage of each purchase into the stock of the company you bought from. Pre-launch. Read-only bank access, encrypted, never sold.">
+<link rel="icon" type="image/png" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+  :root { --orange:#ff6b00; --bg:#050505; --card:#141210; --line:#262019;
+          --text:#f2ede8; --dim:#9a938b; --up:#34d399; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI",system-ui,sans-serif; line-height:1.6; }
+  .wrap { max-width:1060px; margin:0 auto; padding:0 22px; }
+  /* nav */
+  nav { display:flex; align-items:center; justify-content:space-between; padding:22px 0; }
+  .wordmark { font-weight:800; letter-spacing:2px; font-size:15px; color:var(--orange); }
+  nav a { color:var(--dim); text-decoration:none; font-size:14px; margin-left:22px; }
+  nav a:hover { color:var(--text); }
+  .badge { display:inline-block; background:#241d17; color:var(--orange); font-size:12px;
+           font-weight:700; padding:6px 12px; border-radius:999px; letter-spacing:.5px; }
+  /* hero */
+  .hero { display:flex; gap:48px; align-items:center; padding:56px 0 72px; flex-wrap:wrap; }
+  .hero-copy { flex:1 1 420px; }
+  h1 { font-size:clamp(34px,5vw,52px); line-height:1.12; font-weight:800; margin:18px 0; }
+  h1 em { color:var(--orange); font-style:normal; }
+  .sub { color:var(--dim); font-size:18px; max-width:46ch; }
+  .example { margin-top:26px; background:var(--card); border:1px solid var(--line);
+             border-radius:14px; padding:14px 18px; font-size:15px; display:inline-block; }
+  .example b { color:var(--orange); }
+  /* phone mockup */
+  .phone { flex:0 0 300px; margin:0 auto; background:#0b0908; border:2px solid #2c251e;
+           border-radius:38px; padding:18px 16px 26px; box-shadow:0 30px 80px rgba(255,107,0,.08); }
+  .p-head { font-size:11px; color:var(--orange); font-weight:800; letter-spacing:1.5px; }
+  .p-total { font-size:30px; font-weight:800; margin:2px 0 14px; }
+  .p-donut-row { display:flex; align-items:center; gap:14px; margin-bottom:14px; }
+  .p-donut { width:92px; height:92px; border-radius:50%; position:relative; flex-shrink:0;
+             background:conic-gradient(#ff6b00 0 152deg, #ffc233 152deg 208deg, #22d3ee 208deg 264deg, #a78bfa 264deg 310deg, #34d399 310deg 360deg); }
+  .p-donut::after { content:""; position:absolute; inset:17px; background:#0b0908; border-radius:50%; }
+  .p-leg { font-size:11.5px; color:var(--dim); }
+  .p-leg b { color:var(--text); }
+  .p-row { display:flex; align-items:center; gap:9px; padding:8px 0; border-top:1px solid #1d1813; font-size:12.5px; }
+  .p-tick { background:#241d17; color:var(--orange); font-weight:800; font-size:10.5px;
+            border-radius:6px; padding:4px 6px; min-width:44px; text-align:center; }
+  .p-name { flex:1; }
+  .p-name small { display:block; color:var(--dim); font-size:10.5px; }
+  .p-val { text-align:right; font-weight:700; }
+  .p-val small { display:block; color:var(--up); font-weight:600; font-size:10.5px; }
+  /* sections */
+  section { padding:64px 0; border-top:1px solid #171310; }
+  h2 { font-size:clamp(24px,3.4vw,32px); font-weight:800; margin-bottom:8px; }
+  .lede { color:var(--dim); max-width:62ch; margin-bottom:34px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; }
+  .card .n { color:var(--orange); font-weight:800; font-size:13px; letter-spacing:1px; }
+  .card h3 { font-size:17px; margin:8px 0 6px; }
+  .card p { color:var(--dim); font-size:14px; }
+  /* mapping chips */
+  .chips { display:flex; flex-wrap:wrap; gap:12px; }
+  .chip { background:var(--card); border:1px solid var(--line); border-radius:999px;
+          padding:10px 18px; font-size:14px; }
+  .chip b { color:var(--orange); }
+  .chip span { color:var(--dim); }
+  /* security */
+  .sec-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:16px; }
+  .sec { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; }
+  .sec h3 { font-size:16px; margin-bottom:6px; }
+  .sec h3::before { content:"✓ "; color:var(--up); }
+  .sec p { color:var(--dim); font-size:14px; }
+  /* status */
+  .status { background:linear-gradient(180deg,#171210,#120e0b); border:1px solid var(--line);
+            border-radius:20px; padding:30px; }
+  .status h2 { margin-bottom:14px; }
+  .status li { color:var(--dim); margin:8px 0 8px 20px; font-size:15px; }
+  .status li b { color:var(--text); }
+  footer { padding:44px 0 60px; color:var(--dim); font-size:14px; border-top:1px solid #171310; }
+  footer a { color:var(--orange); text-decoration:none; }
+  .foot-links { margin-top:8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav>
+  <div class="wordmark">MICRO INVEST</div>
+  <div>
+    <a href="#how">How it works</a><a href="#security">Security</a><a href="#status">Status</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-copy">
+    <span class="badge">PRE-LAUNCH · SIMULATED INVESTING</span>
+    <h1>Turn everyday spending into <em>loyalty investing</em></h1>
+    <p class="sub">Every time you buy from a publicly listed company, Micro Invest automatically
+    invests a small percentage you control — minimum £1 — into that company's stock.
+    Your portfolio becomes a mirror of your real life.</p>
+    <div class="example">£3.50 coffee at Costa → <b>£1.00 of Coca-Cola stock</b>, seconds later.</div>
+  </div>
+  <div class="phone" aria-hidden="true">
+    <div class="p-head">MICRO INVEST</div>
+    <div class="p-total">£248.61</div>
+    <div class="p-donut-row">
+      <div class="p-donut"></div>
+      <div class="p-leg"><b>AMZN</b> 42% · <b>KO</b> 16%<br><b>TSCO.L</b> 15% · <b>GRG.L</b> 13%<br>+ 4 more</div>
+    </div>
+    <div class="p-row"><div class="p-tick">AMZN</div><div class="p-name">Amazon<small>0.571430 shares</small></div><div class="p-val">£104.41<small>+£4.41</small></div></div>
+    <div class="p-row"><div class="p-tick">KO</div><div class="p-name">Costa (Coca-Cola)<small>0.748182 shares</small></div><div class="p-val">£40.13<small>+£1.02</small></div></div>
+    <div class="p-row"><div class="p-tick">GRG.L</div><div class="p-name">Greggs<small>1.454550 shares</small></div><div class="p-val">£32.09<small>+£0.87</small></div></div>
+  </div>
+</div>
+
+<section id="how">
+  <h2>How it works</h2>
+  <p class="lede">No stock picking, no lump sums, no habit change. Buy things the way you already do.</p>
+  <div class="grid">
+    <div class="card"><div class="n">01</div><h3>Connect, read-only</h3>
+      <p>Link your bank through regulated Open Banking. Access is strictly read-only — Micro Invest
+      can see purchases, and can never move money. Revoke it at your bank, any time.</p></div>
+    <div class="card"><div class="n">02</div><h3>Spend as normal</h3>
+      <p>When a purchase lands, the engine maps the shop to its listed parent company and applies
+      your slider — say 10% of a £100 order — with a £1 minimum per investment.</p></div>
+    <div class="card"><div class="n">03</div><h3>Own a slice</h3>
+      <p>Fractional shares are bought at live market prices and appear in your portfolio with full
+      history: every purchase, every decision, and every skip with the reason why.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>It knows who really owns the brand</h2>
+  <p class="lede">Buying from a subsidiary invests you in the listed parent — mapped through a curated
+  ownership graph, and skipped honestly when a merchant can't be matched with confidence.</p>
+  <div class="chips">
+    <div class="chip">Costa <span>→</span> <b>Coca-Cola · KO</b></div>
+    <div class="chip">Whole Foods <span>→</span> <b>Amazon · AMZN</b></div>
+    <div class="chip">Primark <span>→</span> <b>AB Foods · ABF.L</b></div>
+    <div class="chip">Argos <span>→</span> <b>Sainsbury's · SBRY.L</b></div>
+    <div class="chip">Instagram <span>→</span> <b>Meta · META</b></div>
+    <div class="chip">Domino's UK <span>→</span> <b>DOM.L</b> <span>(not US DPZ)</span></div>
+  </div>
+</section>
+
+<section id="security">
+  <h2>Security &amp; privacy, built in from day one</h2>
+  <p class="lede">Micro Invest is developed security-first: every control below is implemented and
+  in force today, in the pre-launch build — not promised for later.</p>
+  <div class="sec-grid">
+    <div class="sec"><h3>Two-factor sign-in</h3>
+      <p>Access to the application requires a password plus a rotating 6-digit authenticator code
+      (TOTP). Sessions are signed and expire; failed logins are rate-limited.</p></div>
+    <div class="sec"><h3>Encrypted at rest — AES-256</h3>
+      <p>All financial data lives in an AES-256 encrypted database (SQLCipher). The encryption key is
+      never stored in plaintext — it is wrapped by the operating system's key-protection service.</p></div>
+    <div class="sec"><h3>Encrypted in transit — TLS 1.2+</h3>
+      <p>Every connection — to your bank's data provider, to market data, and to the app itself —
+      is encrypted with TLS 1.2 or better. No plain-HTTP access exists.</p></div>
+    <div class="sec"><h3>Zero-trust access</h3>
+      <p>Nothing is trusted by network location. Every device authenticates with cryptographic keys,
+      every user with MFA — and the network layer never grants application access by itself.</p></div>
+    <div class="sec"><h3>Read-only by design</h3>
+      <p>Bank access is read-only via regulated Open Banking: Micro Invest cannot initiate payments
+      or move money. Consent expires automatically (90 days) and can be revoked at any time.</p></div>
+    <div class="sec"><h3>Least privilege everywhere</h3>
+      <p>Token- and certificate-based authentication throughout (JWTs, OAuth-pattern tokens); the one
+      internet-facing credential is write-only in scope; the app runs without admin privileges.</p></div>
+    <div class="sec"><h3>Audited and patched</h3>
+      <p>Dependencies are scanned against vulnerability databases on every start-up, with a published
+      patch SLA: critical fixes within 72 hours. Access reviews run quarterly, with findings logged.</p></div>
+    <div class="sec"><h3>Governed by written policy</h3>
+      <p>A documented access-control policy, and a Data Retention &amp; Disposal Policy aligned with
+      UK GDPR: data kept only while needed, deleted within 30 days of closure, never shared or sold.</p></div>
+    <div class="sec"><h3>One identity, instant revocation</h3>
+      <p>All access is centralized on a single MFA-protected identity with per-device enrolment —
+      disabling one identity or removing one device revokes every access path immediately, with no
+      stray credentials left behind.</p></div>
+    <div class="sec"><h3>Encrypted backups</h3>
+      <p>Backups are exported only as passphrase-encrypted archives (PBKDF2, 600k iterations) —
+      useless without the passphrase, and the database key is re-bound to hardware on restore.</p></div>
+  </div>
+</section>
+
+<section id="status">
+  <div class="status">
+    <h2>Where the project is today</h2>
+    <ul>
+      <li><b>Pre-launch development.</b> The only user is the developer, testing on his own accounts.</li>
+      <li><b>Investing is fully simulated.</b> No real money is moved, no payments are initiated, and no
+          brokerage orders are placed. Portfolio values use live market prices; holdings are simulated.</li>
+      <li><b>Data is minimal.</b> Merchant name, amount, and date of settled transactions — nothing else.
+          No card numbers, no credentials, no statements.</li>
+      <li><b>Regulated path planned.</b> Real investing will launch only with a regulated custodian
+          partner and the appropriate FCA permissions.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wordmark">MICRO INVEST</div>
+  <div>Contact: <a href="mailto:harrisonjack_w@outlook.com">harrisonjack_w@outlook.com</a></div>
+  <div class="foot-links">
+    <a href="https://docs.google.com/document/d/e/2PACX-1vSqsvncmy4cBJ2YmjHeJKJsC4EDuJBgVpnKu8IHhpdkwF88fdfW48UfEtlIRTOADrimiEOdHI-BJU4z/pub">Privacy Policy</a> ·
+    <a href="https://docs.google.com/document/d/e/2PACX-1vSCJAAz2g4RHadAtbRo2iWbB-Cz_lVvV_3iLdKYfcvyJhlvzRtAloe1oyODE_AOGXhjMTnA7OT7LEAN/pub">Terms of Use</a> ·
+    <a href="https://docs.google.com/document/d/e/2PACX-1vTPzaOvd74pt8bxDXRC1bwh9ni4RPfvwqkHa8vB7tTKtsOqmExnlCfgiKJl7m67CYIKaszwiinkm9EW/pub">Data Retention &amp; Disposal Policy</a>
+  </div>
+  <div style="margin-top:14px; font-size:12.5px;">© 2026 Micro Invest. Micro Invest is a personal
+  software project in development; it is not a regulated investment service and does not provide
+  financial advice.</div>
+</footer>
+
+</div>
+</body>
+</html>

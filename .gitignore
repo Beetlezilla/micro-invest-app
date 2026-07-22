@@ -1,0 +1,29 @@
+# Secrets — never commit.
+# NOTE: scripts/github-sync.ps1 runs `git add -A` unattended on a schedule,
+# so anything not matched here is auto-committed and pushed. Keep this list wide.
+secrets/
+secrets*/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+
+.venv/
+__pycache__/
+*.pyc
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+.pytest_cache/
+graphify-out/
+logs/
+*.mib
+
+# Claude Code worktrees (was only in .git/info/exclude, which does not travel
+# with the repo — pin it here so a fresh clone stays protected).
+.claude/worktrees/

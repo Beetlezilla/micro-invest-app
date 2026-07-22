@@ -1,0 +1,39 @@
+MIT License
+
+Copyright (c) 2026 Harrison Jack
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+ADDITIONAL NOTICE FOR THIS PROJECT
+
+Investment amounts in this software are simulated: no real money is invested
+and no real brokerage order is ever placed. Market prices may be live.
+
+Nothing in this repository is financial advice, and the author is not
+authorised by the Financial Conduct Authority. Running this service for anyone
+else's money in the UK would likely require FCA authorisation or an appointed
+representative arrangement.
+
+If you connect a real bank account through an Open Banking provider, you are
+processing real financial data. You become the data controller for your own
+instance and are responsible for your own users, your own privacy policy, and
+your own compliance obligations. See SETUP.md and SECURITY.md before running
+anything.
